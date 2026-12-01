@@ -57,6 +57,7 @@ class PySideWorkflowConfigFileMixin(PyrigWorkflowConfigFile):
                 "-y",
                 "libegl1",
                 "libpulse0",
+                "libva-drm2",
             ).multiline(),
             if_condition="runner.os == 'Linux'",
         )
