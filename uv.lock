@@ -1139,16 +1139,16 @@ wheels = [
 
 [[package]]
 name = "pyorder"
-version = "1.1.8"
+version = "1.1.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "networkx" },
     { name = "pyrig-runtime" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3e/bd/303e8c933ee4c14409dc0fea4ffd80f5ab11d9aeb3fc45df38d1a0368029/pyorder-1.1.8.tar.gz", hash = "sha256:96b97d91ebea473f6c8cb772c0c70cce132e7adff0bb6db1da9e8e8efcbaa82c", size = 14955, upload-time = "2026-11-29T06:40:04.128Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bd/33/c5b87bcb84c3924c55289971308722a01f42df0a8b648cc97d3ba3923438/pyorder-1.1.9.tar.gz", hash = "sha256:3ed1ee88efc9c12ec78da75c051a5b169e5d1a7fdcca47a570836504ef56394e", size = 14956, upload-time = "2026-12-01T12:03:30.998Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0e/42/e41afb7e37f20024e10ef40d43e1dd02d036bd04aeb1ae2e2b15aa7373d2/pyorder-1.1.8-py3-none-any.whl", hash = "sha256:7196712b5ba26e13b45f01bfce8e5266721a51f4d9e4e509c4d097b7e6557a7d", size = 16138, upload-time = "2026-11-29T06:40:03.139Z" },
+    { url = "https://files.pythonhosted.org/packages/82/a0/da7b97d8ae01711401a3c0d980b86c5e96dc816f7d37cad32484070cb3b9/pyorder-1.1.9-py3-none-any.whl", hash = "sha256:1c0e69d56cd959c1bf1c6350d7b9cab61ea9e7dae30c951bbfd67ad1254f2c74", size = 16140, upload-time = "2026-12-01T12:03:30.143Z" },
 ]
 
 [[package]]
@@ -1183,14 +1183,14 @@ wheels = [
 
 [[package]]
 name = "pyrig-codeql"
-version = "3.3.8"
+version = "3.3.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyrig" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c6/c8/cbe5dd66a551be4c73093a9edf6b28cee4aed3d97342de4c701ebcca0ffc/pyrig_codeql-3.3.8.tar.gz", hash = "sha256:e689b11501830dba0940bc5c43470bb043e8f0730153a82c4dfabaefa2865029", size = 8717, upload-time = "2026-11-29T06:39:13.173Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/77/5d/375fdf7586dc747098d14ca57a0011b58120a66dff580592af0eaab95907/pyrig_codeql-3.3.9.tar.gz", hash = "sha256:b7d7fdd742be103cdf1b0bbe99ae3aed305e40be34460190430b3021b7ef0b77", size = 8720, upload-time = "2026-12-01T12:02:13.719Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/90/f4/2a784a1b5443254fb7be0416c7460372b1a7bc1b114b7f6ac35f00ed3bb4/pyrig_codeql-3.3.8-py3-none-any.whl", hash = "sha256:abb3f38cb1b3029342b0017129b9e292a88ef7dfff969bcf4c9534e4f5fa7f2e", size = 12735, upload-time = "2026-11-29T06:39:12.47Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/c2/77bf8a09f7fd703db1eeb713c21b265d87cebe487dc0819bb5c073d209c2/pyrig_codeql-3.3.9-py3-none-any.whl", hash = "sha256:e08e79127471d8804bc6216cfd15411dba3eeb4dfdbd548ecc1a9eb56dc9307b", size = 12735, upload-time = "2026-12-01T12:02:12.891Z" },
 ]
 
 [[package]]
@@ -1207,14 +1207,14 @@ wheels = [
 
 [[package]]
 name = "pyrig-pypi"
-version = "4.2.9"
+version = "4.2.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyrig" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0b/b6/0c7f499564c32d327808a5b8ef34d605d25a3ac55827e4fd1371677f54a3/pyrig_pypi-4.2.9.tar.gz", hash = "sha256:8d628065bc989ae09a9a3e7d215161e63aa12c94dc701a327c1221d68f4a74b6", size = 9777, upload-time = "2026-11-29T06:39:50.373Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ba/f8/6d8129acbd41fe07b7c2c553c161698dd8f01d516e8c51303115af328bf4/pyrig_pypi-4.2.10.tar.gz", hash = "sha256:4cbc59504f921c32dfdf6864deb67ba85d70b0d6c078b2801e6848d948591ae8", size = 9771, upload-time = "2026-12-01T12:03:29.629Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5e/fb/6abc090834a336030b6c1a0d22db2e634f0d2e1c77bbafaea2d0a0356903/pyrig_pypi-4.2.9-py3-none-any.whl", hash = "sha256:7e310e76281ec03a8e8445f67f999c0003d55a2ec5bf80e630236455d37ef949", size = 14414, upload-time = "2026-11-29T06:39:49.313Z" },
+    { url = "https://files.pythonhosted.org/packages/c1/b4/4230b7d693b7027501d4ace7ba13206e5accf21edb295d8bf16c2e5f1c8e/pyrig_pypi-4.2.10-py3-none-any.whl", hash = "sha256:0bc4f3a2234d50309919993845dcd29e178039f7cc98be77e1baa3c6817a6938", size = 14425, upload-time = "2026-12-01T12:03:28.654Z" },
 ]
 
 [[package]]
