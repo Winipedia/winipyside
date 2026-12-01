@@ -11,4 +11,4 @@ class ProjectTester(BaseProjectTester):
     @override
     def dev_dependencies(self) -> tuple[str, ...]:
         """Add custom dev dependencies to pyrig's ProjectTester default list."""
-        return (*super().dev_dependencies(), "pytest-qt")
+        return (*super().dev_dependencies(), "pytest-env", "pytest-qt")
