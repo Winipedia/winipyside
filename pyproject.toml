@@ -1,6 +1,6 @@
 [project]
 name = "winipyside"
-version = "4.16.13"
+version = "4.16.14"
 description = "A utilities package for PySide6"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
