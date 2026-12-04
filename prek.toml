@@ -491,6 +491,7 @@ id = "check-added-large-files"
 args = [
   "--enforce-all",
 ]
+exclude = "^uv\\.lock$"
 stages = [
   "pre-commit",
 ]
