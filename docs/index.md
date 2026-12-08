@@ -59,32 +59,32 @@ a PySide6 utilities package for building modern Qt desktop applications.
 ### Core Documentation
 
 - **[Core Package](core.md)** - Encrypted file I/O and QIODevice wrappers
-  - PyQIODevice - Python-friendly QIODevice wrapper
-  - PyQFile - File operations with Path support
-  - EncryptedPyQFile - Transparent AES-GCM encryption
+    - PyQIODevice - Python-friendly QIODevice wrapper
+    - PyQFile - File operations with Path support
+    - EncryptedPyQFile - Transparent AES-GCM encryption
 
 ### UI Framework Documentation
 
 - **[UI Base](ui-base.md)** - Foundation framework and lifecycle management
-  - Base class with lifecycle hooks
-  - QABCLoggingMeta metaclass
-  - Navigation and utility methods
+    - Base class with lifecycle hooks
+    - QABCLoggingMeta metaclass
+    - Navigation and utility methods
 
 - **[UI Widgets](ui-widgets.md)** - Reusable widgets
-  - Notification - Toast notifications
-  - Browser - Embedded web browser with cookie management
-  - MediaPlayer - Full-featured media player
-  - ClickableWidget - Click-enabled widgets
+    - Notification - Toast notifications
+    - Browser - Embedded web browser with cookie management
+    - MediaPlayer - Full-featured media player
+    - ClickableWidget - Click-enabled widgets
 
 - **[UI Pages](ui-pages.md)** - Page components for navigation
-  - Base page class
-  - Player page
-  - Browser page
+    - Base page class
+    - Player page
+    - Browser page
 
 - **[UI Windows](ui-windows.md)** - Main window framework
-  - Base window class
-  - Page management
-  - Navigation system
+    - Base window class
+    - Page management
+    - Navigation system
 
 ### Additional Resources
 
