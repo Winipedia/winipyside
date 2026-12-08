@@ -471,71 +471,71 @@ Notification(title="Error", text="...", icon=ToastIcon.ERROR)
 
 3. **Adjust duration** based on message importance:
 
-   ```python
-   # Quick info - 3 seconds
-   Notification(title="Info", text="...", duration=3000)
+    ```python
+    # Quick info - 3 seconds
+    Notification(title="Info", text="...", duration=3000)
 
-   # Important warning - 10 seconds
-   Notification(title="Warning", text="...", duration=10000)
-   ```
+    # Important warning - 10 seconds
+    Notification(title="Warning", text="...", duration=10000)
+    ```
 
 ### Browser Best Practices
 
 1. **Handle cookie expiration**:
 
-   ```python
-   cookies = browser.get_domain_http_cookies("example.com")
-   valid_cookies = [c for c in cookies if not c.is_expired()]
-   ```
+    ```python
+    cookies = browser.get_domain_http_cookies("example.com")
+    valid_cookies = [c for c in cookies if not c.is_expired()]
+    ```
 
 2. **Clear cookies when needed**:
 
-   ```python
-   profile = browser.page().profile()
-   profile.cookieStore().deleteAllCookies()
-   ```
+    ```python
+    profile = browser.page().profile()
+    profile.cookieStore().deleteAllCookies()
+    ```
 
 3. **Use cookie conversion** for requests integration:
 
-   ```python
-   python_cookies = browser.get_domain_http_cookies("example.com")
-   session = requests.Session()
-   for cookie in python_cookies:
-       session.cookies.set_cookie(cookie)
-   ```
+    ```python
+    python_cookies = browser.get_domain_http_cookies("example.com")
+    session = requests.Session()
+    for cookie in python_cookies:
+        session.cookies.set_cookie(cookie)
+    ```
 
 ### MediaPlayer Best Practices
 
 1. **Always clean up resources**:
 
-   ```python
-   def closeEvent(self, event):
-       self.player.stop_and_close_io_device()
-       event.accept()
-   ```
+    ```python
+    def closeEvent(self, event):
+        self.player.stop_and_close_io_device()
+        event.accept()
+    ```
 
 2. **Handle playback errors**:
 
-   ```python
-   player.errorOccurred.connect(lambda error: print(f"Error: {error}"))
-   ```
+    ```python
+    player.errorOccurred.connect(lambda error: print(f"Error: {error}"))
+    ```
 
 3. **Save and restore position**:
 
-   ```python
-   # Save position
-   position = player.position()
+    ```python
+    # Save position
+    position = player.position()
 
-   # Restore later
-   player.play_file(path, position=position)
-   ```
+    # Restore later
+    player.play_file(path, position=position)
+    ```
 
 4. **Use encrypted files** for sensitive content:
 
-   ```python
-   # Always use EncryptedPyQFile for sensitive videos
-   player.play_encrypted_file(path, aes_gcm)
-   ```
+    ```python
+    # Always use EncryptedPyQFile for sensitive videos
+    player.play_encrypted_file(path, aes_gcm)
+    ```
 
 ## See Also
 

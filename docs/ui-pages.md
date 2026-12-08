@@ -346,130 +346,130 @@ if __name__ == "__main__":
 1. **One page per feature**:
 Each page should represent a distinct feature or view
 
-   ```python
-   # Good
-   class VideoLibraryPage(BasePage):
-       pass
+    ```python
+    # Good
+    class VideoLibraryPage(BasePage):
+        pass
 
 
-   class SettingsPage(BasePage):
-       pass
+    class SettingsPage(BasePage):
+        pass
 
 
-   class AboutPage(BasePage):
-       pass
+    class AboutPage(BasePage):
+        pass
 
 
-   # Bad - too many features in one page
-   class EverythingPage(BasePage):
-       pass
-   ```
+    # Bad - too many features in one page
+    class EverythingPage(BasePage):
+        pass
+    ```
 
 2. **Use descriptive names**:
 Page class names should clearly indicate their purpose
 
-   ```python
-   # Good
-   class VideoPlayerPage(Player):
-       pass
+    ```python
+    # Good
+    class VideoPlayerPage(Player):
+        pass
 
 
-   class WebBrowserPage(Browser):
-       pass
+    class WebBrowserPage(Browser):
+        pass
 
 
-   # Bad
-   class Page1(Player):
-       pass
+    # Bad
+    class Page1(Player):
+        pass
 
 
-   class MyPage(Browser):
-       pass
-   ```
+    class MyPage(Browser):
+        pass
+    ```
 
 ### Player Page Best Practices
 
 1. **Implement start_playback**: Always implement the abstract method
 
-   ```python
-   def start_playback(self, path: Path, position: int = 0) -> None:
-       """Start playback."""
-       # Your implementation
-   ```
+    ```python
+    def start_playback(self, path: Path, position: int = 0) -> None:
+        """Start playback."""
+        # Your implementation
+    ```
 
 2. **Handle both encrypted and regular files**:
 
-   ```python
-   def start_playback(self, path: Path, position: int = 0) -> None:
-       if self.is_encrypted(path):
-           self.play_encrypted_file(path, self.aes_gcm, position)
-       else:
-           self.play_file(path, position)
-   ```
+    ```python
+    def start_playback(self, path: Path, position: int = 0) -> None:
+        if self.is_encrypted(path):
+            self.play_encrypted_file(path, self.aes_gcm, position)
+        else:
+            self.play_file(path, position)
+    ```
 
 3. **Save playback position**:
 
-   ```python
-   def closeEvent(self, event):
-       position = self.player.position()
-       self.save_position(self.current_file, position)
-       event.accept()
-   ```
+    ```python
+    def closeEvent(self, event):
+        position = self.player.position()
+        self.save_position(self.current_file, position)
+        event.accept()
+    ```
 
 ### Browser Page Best Practices
 
 1. **Set a default URL**:
 
-   ```python
-   def setup(self) -> None:
-       self.browser.load(QUrl("https://example.com"))
-   ```
+    ```python
+    def setup(self) -> None:
+        self.browser.load(QUrl("https://example.com"))
+    ```
 
 2. **Handle navigation events**:
 
-   ```python
-   def setup(self) -> None:
-       self.browser.urlChanged.connect(self.on_url_changed)
+    ```python
+    def setup(self) -> None:
+        self.browser.urlChanged.connect(self.on_url_changed)
 
 
-   def on_url_changed(self, url):
-       print(f"Navigated to: {url.toString()}")
-   ```
+    def on_url_changed(self, url):
+        print(f"Navigated to: {url.toString()}")
+    ```
 
 3. **Manage cookies**:
 
-   ```python
-   def get_session_cookies(self, domain: str):
-       """Get cookies for a domain."""
-       return self.browser.get_domain_http_cookies(domain)
-   ```
+    ```python
+    def get_session_cookies(self, domain: str):
+        """Get cookies for a domain."""
+        return self.browser.get_domain_http_cookies(domain)
+    ```
 
 ### Navigation Best Practices
 
 1. **Use set_current_page for navigation**:
 
-   ```python
-   # Navigate to player page
-   self.base_window.set_current_page(MyPlayerPage)
-   ```
+    ```python
+    # Navigate to player page
+    self.base_window.set_current_page(MyPlayerPage)
+    ```
 
 2. **Access other pages**:
 
-   ```python
-   # Get reference to another page
-   player_page = self.base_window.get_page(MyPlayerPage)
-   player_page.start_playback(Path("video.mp4"))
-   ```
+    ```python
+    # Get reference to another page
+    player_page = self.base_window.get_page(MyPlayerPage)
+    player_page.start_playback(Path("video.mp4"))
+    ```
 
 3. **Communicate between pages**:
 
-   ```python
-   # In browser page
-   def on_video_link_clicked(self, url):
-       player_page = self.base_window.get_page(MyPlayerPage)
-       player_page.start_playback(self.download_video(url))
-       self.base_window.set_current_page(MyPlayerPage)
-   ```
+    ```python
+    # In browser page
+    def on_video_link_clicked(self, url):
+        player_page = self.base_window.get_page(MyPlayerPage)
+        player_page.start_playback(self.download_video(url))
+        self.base_window.set_current_page(MyPlayerPage)
+    ```
 
 ## See Also
 

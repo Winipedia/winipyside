@@ -293,94 +293,94 @@ if __name__ == "__main__":
 1. **Keep window class focused**:
 The window should manage pages, not implement features
 
-   ```python
-   # Good
-   class MyApp(BaseWindow):
-       def setup(self) -> None:
-           self.resize(1280, 720)
-           self.setWindowTitle("My App")
+    ```python
+    # Good
+    class MyApp(BaseWindow):
+        def setup(self) -> None:
+            self.resize(1280, 720)
+            self.setWindowTitle("My App")
 
 
-   # Bad - too much logic in window
-   class MyApp(BaseWindow):
-       def setup(self) -> None:
-           self.resize(1280, 720)
-           self.load_database()
-           self.start_background_tasks()
-           self.check_for_updates()
-   ```
+    # Bad - too much logic in window
+    class MyApp(BaseWindow):
+        def setup(self) -> None:
+            self.resize(1280, 720)
+            self.load_database()
+            self.start_background_tasks()
+            self.check_for_updates()
+    ```
 
 2. **Use pre_setup for configuration**: Load config before pages are created
 
-   ```python
-   def pre_setup(self) -> None:
-       self.config = self.load_config()
-       self.apply_theme(self.config["theme"])
-   ```
+    ```python
+    def pre_setup(self) -> None:
+        self.config = self.load_config()
+        self.apply_theme(self.config["theme"])
+    ```
 
 3. **Use post_setup for finalization**: Final adjustments after pages are ready
 
-   ```python
-   def post_setup(self) -> None:
-       self.restore_window_state()
-       self.check_for_updates()
-   ```
+    ```python
+    def post_setup(self) -> None:
+        self.restore_window_state()
+        self.check_for_updates()
+    ```
 
 ### Page Management
 
 1. **Define all pages in get_all_page_classes**:
 
-   ```python
-   @classmethod
-   def get_all_page_classes(cls):
-       return [HomePage, SettingsPage, AboutPage]
-   ```
+    ```python
+    @classmethod
+    def get_all_page_classes(cls):
+        return [HomePage, SettingsPage, AboutPage]
+    ```
 
 2. **Choose an appropriate start page**:
 
-   ```python
-   @classmethod
-   def get_start_page_cls(cls):
-       # Start with home page for most apps
-       return HomePage
-   ```
+    ```python
+    @classmethod
+    def get_start_page_cls(cls):
+        # Start with home page for most apps
+        return HomePage
+    ```
 
 3. **Access pages when needed**:
 
-   ```python
-   # Get reference to a page
-   settings_page = self.get_page(SettingsPage)
-   settings_page.load_settings()
-   ```
+    ```python
+    # Get reference to a page
+    settings_page = self.get_page(SettingsPage)
+    settings_page.load_settings()
+    ```
 
 ### State Management
 
 1. **Save window state on close**:
 
-   ```python
-   def closeEvent(self, event):
-       self.save_window_geometry()
-       self.save_page_states()
-       event.accept()
-   ```
+    ```python
+    def closeEvent(self, event):
+        self.save_window_geometry()
+        self.save_page_states()
+        event.accept()
+    ```
 
 2. **Restore window state on startup**:
 
-   ```python
-   def setup(self) -> None:
-       geometry = self.load_window_geometry()
-       if geometry:
-           self.restoreGeometry(geometry)
-   ```
+    ```python
+    def setup(self) -> None:
+        geometry = self.load_window_geometry()
+        if geometry:
+            self.restoreGeometry(geometry)
+    ```
 
 3. **Use shared data for inter-page communication**:
 
-   ```python
-   # In window class
-   self.shared_data = {}
+    ```python
+    # In window class
+    self.shared_data = {}
 
-   # Pages can access via self.base_window.shared_data
-   ```
+    # Pages can access via self.base_window.shared_data
+    ```
 
 ## See Also
 
